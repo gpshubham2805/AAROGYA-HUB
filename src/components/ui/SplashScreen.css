@@ -1,0 +1,89 @@
+.aarogya-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  min-width: 100%;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-bg, #f7f9fa);
+  opacity: 1;
+  transition: opacity var(--splash-transition-duration, 200ms) ease-in-out;
+}
+
+.aarogya-splash[data-state='transitioning'] {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.aarogya-splash__content {
+  display: flex;
+  width: min(20rem, calc(100vw - 3rem));
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.aarogya-splash__logo {
+  width: clamp(4rem, 12vw, 4.75rem);
+  height: auto;
+  color: var(--color-primary, #1565c0);
+  filter: drop-shadow(0 0.5rem 1rem rgb(21 101 192 / 12%));
+}
+
+.aarogya-splash__pulse {
+  width: min(11.5rem, 62vw);
+  height: auto;
+  margin-top: 1.75rem;
+  overflow: visible;
+}
+
+.aarogya-splash__pulse-track,
+.aarogya-splash__pulse-signal {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.aarogya-splash__pulse-track {
+  stroke: color-mix(in srgb, var(--color-primary, #1565c0) 18%, transparent);
+}
+
+.aarogya-splash__pulse-signal {
+  stroke: var(--color-primary, #1565c0);
+  stroke-dasharray: 18 82;
+  animation: aarogya-pulse-travel 1.45s linear infinite;
+}
+
+.aarogya-splash__status {
+  min-height: 1.5rem;
+  margin: 1.25rem 0 0;
+  color: #52606d;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+@keyframes aarogya-pulse-travel {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aarogya-splash {
+    transition-duration: 1ms;
+  }
+
+  .aarogya-splash__pulse-signal {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

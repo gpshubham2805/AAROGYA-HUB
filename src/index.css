@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ============================================
+   AAROGYA-HUB Design Tokens
+   From UI/UX Design Document v1.0 Section 14
+   ============================================ */
+
+@theme {
+  /* Colors */
+  --color-primary: #1565C0;
+  --color-primary-dark: #0D47A1;
+  --color-primary-light: #1E88E5;
+  --color-secondary: #00897B;
+  --color-secondary-light: #26A69A;
+  --color-success: #2E7D32;
+  --color-success-light: #4CAF50;
+  --color-warning: #F9A825;
+  --color-warning-light: #FDD835;
+  --color-danger: #C62828;
+  --color-danger-light: #EF5350;
+  --color-bg: #F7F9FA;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1F26;
+  --color-text-secondary: #5C6772;
+  --color-border: #E1E6EA;
+  --color-border-light: #F0F2F4;
+
+  /* Spacing (8px base) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+  --spacing-5: 32px;
+  --spacing-6: 48px;
+  --spacing-7: 64px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Fonts */
+  --font-display: 'Noto Sans', system-ui, sans-serif;
+  --font-mono: 'Noto Sans Mono', monospace;
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-standard: 200ms ease-in-out;
+}
+
+/* Base styles */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F7F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #5C6772;
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1A1F26;
+}
+
+/* Kiosk-specific: larger touch targets */
+.kiosk-mode button,
+.kiosk-mode a,
+.kiosk-mode input,
+.kiosk-mode select {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Animation for sync spinner */
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(0.9); opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.03); }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}

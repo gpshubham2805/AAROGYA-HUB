@@ -1,0 +1,35 @@
+{
+  "name": "aarogya-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AAROGYA-HUB — Rural telemedicine kiosk system connecting village health workers to urban specialists",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "lucide-react": "^0.511.0",
+    "clsx": "^2.1.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.2",
+    "vite": "^6.3.5",
+    "tailwindcss": "^4.1.8",
+    "@tailwindcss/vite": "^4.1.8",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.27.0",
+    "@eslint/js": "^9.27.0",
+    "globals": "^16.1.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5"
+  }
+}
